@@ -1,0 +1,6 @@
+{
+  "name": "Reema — تصميم وتطوير المواقع وصفحات الهبوط",
+  "description": "معرض أعمال ريما التفاعلي لتصميم وتطوير المواقع، صفحات الهبوط، وتحسين الأداء وتجربة المستخدم.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

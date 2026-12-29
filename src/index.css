@@ -1,0 +1,186 @@
+@import "tailwindcss";
+
+@theme {
+  --color-raspberry: #66023c;
+  --color-raspberry-deep: #430127;
+  --color-raspberry-ink: #1e0714;
+  --color-raspberry-soft: #7f1452;
+  --color-pistachio: #cad183;
+  --color-pistachio-soft: #dfe4ad;
+  --color-pistachio-muted: #a6ad62;
+  --color-ivory: #f8f5ee;
+  --color-ivory-warm: #f1ece0;
+
+  --font-display: "Alexandria", "IBM Plex Sans Arabic", system-ui, sans-serif;
+  --font-body: "IBM Plex Sans Arabic", "Alexandria", system-ui, sans-serif;
+  --font-wordmark: "Fredoka", "Alexandria", system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-body);
+    background-color: var(--color-ivory);
+    color: var(--color-raspberry-ink);
+  }
+
+  body {
+    overflow-x: hidden;
+    background-color: var(--color-ivory);
+    color: var(--color-raspberry-ink);
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+}
+
+.wordmark-font {
+  font-family: var(--font-wordmark);
+}
+
+.surface-linen {
+  background-color: #f8f5ee;
+  background-image:
+    radial-gradient(rgba(102, 2, 60, 0.035) 1px, transparent 0),
+    radial-gradient(rgba(202, 209, 131, 0.09) 1px, transparent 0);
+  background-size: 26px 26px;
+  background-position:
+    0 0,
+    13px 13px;
+}
+
+.surface-raspberry-weave {
+  background-color: #66023c;
+  background-image:
+    linear-gradient(135deg, rgba(255, 255, 255, 0.025) 25%, transparent 25%),
+    linear-gradient(225deg, rgba(255, 255, 255, 0.025) 25%, transparent 25%),
+    radial-gradient(rgba(202, 209, 131, 0.07) 1px, transparent 0);
+  background-size:
+    32px 32px,
+    32px 32px,
+    18px 18px;
+}
+
+.surface-pistachio-weave {
+  background-color: #cad183;
+  background-image:
+    radial-gradient(rgba(102, 2, 60, 0.045) 1px, transparent 0),
+    linear-gradient(90deg, rgba(102, 2, 60, 0.02) 1px, transparent 1px);
+  background-size:
+    20px 20px,
+    40px 40px;
+}
+
+.preserve-3d {
+  transform-style: preserve-3d;
+}
+
+.perspective-stage {
+  perspective: 1400px;
+}
+
+.backface-hidden {
+  backface-visibility: hidden;
+}
+
+@keyframes float-orbit-a {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotateZ(-6deg);
+  }
+  50% {
+    transform: translate3d(0, -14px, 28px) rotateZ(-3deg);
+  }
+}
+
+@keyframes float-orbit-b {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotateZ(5deg);
+  }
+  50% {
+    transform: translate3d(0, 14px, 18px) rotateZ(8deg);
+  }
+}
+
+@keyframes carousel-spin {
+  from {
+    transform: rotateY(0deg);
+  }
+  to {
+    transform: rotateY(-360deg);
+  }
+}
+
+@keyframes ring-spin {
+  from {
+    transform: rotateX(68deg) rotateZ(0deg);
+  }
+  to {
+    transform: rotateX(68deg) rotateZ(360deg);
+  }
+}
+
+@keyframes roll-scroll {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(0, -50%, 0);
+  }
+}
+
+@keyframes marquee-rtl {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(50%, 0, 0);
+  }
+}
+
+.animate-float-a {
+  animation: float-orbit-a 6.5s ease-in-out infinite;
+}
+
+.animate-float-b {
+  animation: float-orbit-b 7.4s ease-in-out infinite;
+}
+
+.animate-marquee-rtl {
+  animation: marquee-rtl 32s linear infinite;
+}
+
+@keyframes reveal-wipe {
+  0% {
+    clip-path: inset(0 100% 0 0);
+    opacity: 0.4;
+    transform: scale(1.06);
+  }
+  100% {
+    clip-path: inset(0 0 0 0);
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.animate-reveal-wipe {
+  animation: reveal-wipe 0.65s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-float-a,
+  .animate-float-b,
+  .animate-marquee-rtl,
+  .animate-reveal-wipe {
+    animation: none !important;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}
